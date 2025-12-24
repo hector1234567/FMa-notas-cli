@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "Cli para tomar notas a un fichero de texto desde consola.",
   "main": "index.js",
+  "type": "module",
   "bin": {
     "note": "./index.js"
   },
@@ -11,5 +12,8 @@
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "yargs": "^18.0.0"
+  }
 }
