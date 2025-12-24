@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Cli para tomar notas a un fichero de texto desde consola.",
   "main": "index.js",
+  "bin": {
+    "note": "./index.js"
+  },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
