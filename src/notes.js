@@ -1,10 +1,10 @@
-import { getDB, insert, saveDB } from "./db";
+import { getDB, insert, saveDB } from "./db.js";
 
 export const newNote = async (note, tags) => {
   const newNote = {
     tags,
     content: note,
-    id: new Date(),
+    id: Date.now(),
   };
 
   await insert(newNote);

@@ -1,7 +1,16 @@
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
+import {
+  deleteNote,
+  findNotes,
+  getAllNotes,
+  newNote,
+  removeAllNotes,
+} from "./notes.js";
+import { listNotes } from "./utils.js";
 
 yargs(hideBin(process.argv))
+  .scriptName("note")
   .command(
     "new <note>",
     "create a new note",
@@ -11,7 +20,12 @@ yargs(hideBin(process.argv))
         type: "string",
       });
     },
-    async (argv) => {}
+    async (argv) => {
+      let tags = argv.tags ? argv.tags.split(",") : [];
+      tags = tags.map((tag) => tag.trim());
+      const note = await newNote(argv.note, tags);
+      console.log(note);
+    }
   )
   .option("tags", {
     alias: "t",
@@ -22,7 +36,10 @@ yargs(hideBin(process.argv))
     "all",
     "get all notes",
     () => {},
-    async (argv) => {}
+    async (argv) => {
+      const notes = await getAllNotes();
+      listNotes(notes);
+    }
   )
   .command(
     "find <filter>",
@@ -34,7 +51,10 @@ yargs(hideBin(process.argv))
         type: "string",
       });
     },
-    async (argv) => {}
+    async (argv) => {
+      const matches = await findNotes(argv.filter);
+      listNotes(matches);
+    }
   )
   .command(
     "remove <id>",
@@ -45,7 +65,10 @@ yargs(hideBin(process.argv))
         description: "The id of the note you want to remove",
       });
     },
-    async (argv) => {}
+    async (argv) => {
+      const id = await deleteNote(argv.id);
+      return id;
+    }
   )
   .command(
     "web [port]",
@@ -63,7 +86,10 @@ yargs(hideBin(process.argv))
     "clean",
     "remove all notes",
     () => {},
-    async (argv) => {}
+    async (argv) => {
+      await removeAllNotes();
+      console.log("All removed");
+    }
   )
   .demandCommand(1)
   .parse();
