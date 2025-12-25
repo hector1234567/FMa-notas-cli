@@ -23,7 +23,7 @@ export const findNotes = async (filter) => {
   );
 };
 
-export const deleteNote = async (id) => {
+export const removeNote = async (id) => {
   const notes = await getAllNotes();
   const match = notes.find((note) => note.id === id);
 

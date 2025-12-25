@@ -1,7 +1,7 @@
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 import {
-  deleteNote,
+  removeNote,
   findNotes,
   getAllNotes,
   newNote,
@@ -66,7 +66,7 @@ yargs(hideBin(process.argv))
       });
     },
     async (argv) => {
-      const id = await deleteNote(argv.id);
+      const id = await removeNote(argv.id);
       return id;
     }
   )
